@@ -1,11 +1,11 @@
 import { Button, Host, Row, Spacer } from '@expo/ui';
 import { useMemo, useRef, useState } from 'react';
-import { Text, useColorScheme, View } from 'react-native';
+import { Text, View } from 'react-native';
 import Animated, { Easing, FadeIn, FadeOut, useReducedMotion } from 'react-native-reanimated';
 
 import { COMPARE_ALL, type PartCategory } from '@/data/categories';
 import { getPartsByCategory } from '@/data/catalog';
-import { colors } from '@/theme/colors';
+import { type, useColors } from '@/theme';
 
 import { CategoryStep } from './category-step';
 import { PartsStep } from './parts-step';
@@ -23,7 +23,7 @@ export function CompareScreen() {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const skipEnter = useRef(true);
   const reducedMotion = useReducedMotion();
-  useColorScheme();
+  const colors = useColors();
 
   const fadeMs = reducedMotion ? 150 : STEP_FADE_MS;
   const transitionMs = reducedMotion ? fadeMs : fadeMs * 2;
@@ -81,10 +81,10 @@ export function CompareScreen() {
           exiting={exiting}
           style={{ flex: 1, gap: 16 }}>
           <View style={{ gap: 4 }}>
-            <Text selectable style={{ color: colors.secondaryLabel }}>
+            <Text selectable style={{ ...type.subhead, color: colors.secondaryLabel }}>
               Step {step + 1} of {STEP_TITLES.length}
             </Text>
-            <Text selectable style={{ color: colors.label, fontSize: 22, fontWeight: '600' }}>
+            <Text selectable style={{ ...type.title, color: colors.label }}>
               {STEP_TITLES[step]}
             </Text>
           </View>

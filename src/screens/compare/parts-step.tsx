@@ -1,7 +1,6 @@
 import { Checkbox, Host, List, ListItem, Text } from '@expo/ui';
-import { useColorScheme } from 'react-native';
 
-import { colors } from '@/theme/colors';
+import { useColors } from '@/theme';
 import type { Part } from '@/types/part';
 
 export function PartsStep({
@@ -13,7 +12,7 @@ export function PartsStep({
   selectedIds: string[];
   onToggle: (id: string, selected: boolean) => void;
 }) {
-  useColorScheme();
+  const colors = useColors();
 
   if (parts.length === 0) {
     return (

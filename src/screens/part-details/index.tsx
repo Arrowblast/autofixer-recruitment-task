@@ -4,14 +4,13 @@ import { useState, type ReactNode } from 'react';
 import {
   ScrollView,
   Text as RNText,
-  useColorScheme,
   useWindowDimensions,
   View,
   type LayoutChangeEvent,
 } from 'react-native';
 
 import { getPartImage } from '@/data/part-images';
-import { colors } from '@/theme/colors';
+import { fontFamily, radius, type, useColors, type ThemeColors } from '@/theme';
 import type { Part } from '@/types/part';
 
 export function PartDetails({ part }: { part: Part }) {
@@ -19,7 +18,7 @@ export function PartDetails({ part }: { part: Part }) {
   const [specificationsOpen, setSpecificationsOpen] = useState(true);
   const { width: windowWidth } = useWindowDimensions();
   const [cardSize, setCardSize] = useState((windowWidth - 44) / 2);
-  useColorScheme();
+  const colors = useColors();
 
   function handleHeaderLayout(event: LayoutChangeEvent) {
     const next = (event.nativeEvent.layout.width - 12) / 2;
@@ -42,14 +41,13 @@ export function PartDetails({ part }: { part: Part }) {
             height: cardSize,
             overflow: 'hidden',
             backgroundColor: colors.secondarySystemBackground,
-            borderRadius: 12,
-            borderCurve: 'continuous',
+            borderRadius: radius.lg,
           }}>
           <Image
             source={getPartImage(part.image)}
             contentFit="contain"
             accessibilityLabel={part.name}
-            style={{ width: '100%', height: '100%' }}
+            style={{ width: '100%', height: '100%', backgroundColor: colors.systemBackground }}
           />
         </View>
         <View
@@ -58,43 +56,64 @@ export function PartDetails({ part }: { part: Part }) {
             width: cardSize,
             height: cardSize,
             justifyContent: 'center',
-            gap: 8,
+            gap: 6,
             overflow: 'hidden',
             backgroundColor: colors.secondarySystemBackground,
-            borderRadius: 12,
-            borderCurve: 'continuous',
+            borderRadius: radius.lg,
             padding: 16,
           }}>
           <RNText
             selectable
             testID="part-details-name"
-            style={{ color: colors.label, fontSize: 17, fontWeight: '600' }}>
+            style={{ ...type.headline, color: colors.label }}>
             {part.name}
           </RNText>
-          <Field label="Category" value={part.category} />
-          <Field label="Producer" value={part.producer} />
-          <Field label="Year of production" value={String(part.year)} />
+          <Field label="Category" value={part.category} colors={colors} />
+          <Field label="Producer" value={part.producer} colors={colors} />
+          <Field label="Year of production" value={String(part.year)} colors={colors} />
         </View>
       </View>
       <DetailsAccordion
         testID="part-details-description"
         label="Description"
         isOpen={descriptionOpen}
-        onOpenChange={setDescriptionOpen}>
+        onOpenChange={setDescriptionOpen}
+        colors={colors}>
         <Column spacing={8} style={{ paddingTop: 12 }}>
-          <Text textStyle={{ color: colors.label }}>{part.description}</Text>
+          <Text
+            textStyle={{
+              color: colors.label,
+              fontFamily: fontFamily.regular,
+              fontSize: type.body.fontSize,
+            }}>
+            {part.description}
+          </Text>
         </Column>
       </DetailsAccordion>
       <DetailsAccordion
         label="Specifications"
         isOpen={specificationsOpen}
-        onOpenChange={setSpecificationsOpen}>
+        onOpenChange={setSpecificationsOpen}
+        colors={colors}>
         <Column spacing={8} style={{ paddingTop: 12 }}>
           {part.specifications.map((specification) => (
             <Row key={specification.label} alignment="center">
-              <Text textStyle={{ color: colors.secondaryLabel }}>{specification.label}</Text>
+              <Text
+                textStyle={{
+                  color: colors.secondaryLabel,
+                  fontFamily: fontFamily.regular,
+                  fontSize: type.subhead.fontSize,
+                }}>
+                {specification.label}
+              </Text>
               <Spacer flexible />
-              <Text textStyle={{ color: colors.label, textAlign: 'right' }}>
+              <Text
+                textStyle={{
+                  color: colors.label,
+                  textAlign: 'right',
+                  fontFamily: fontFamily.regular,
+                  fontSize: type.subhead.fontSize,
+                }}>
                 {specification.value}
               </Text>
             </Row>
@@ -111,20 +130,21 @@ function DetailsAccordion({
   isOpen,
   onOpenChange,
   children,
+  colors,
 }: {
   testID?: string;
   label: string;
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
   children: ReactNode;
+  colors: ThemeColors;
 }) {
   return (
     <View
       testID={testID}
       style={{
         backgroundColor: colors.secondarySystemBackground,
-        borderRadius: 12,
-        borderCurve: 'continuous',
+        borderRadius: radius.lg,
         padding: 16,
       }}>
       <Host matchContents={{ vertical: true }} style={{ width: '100%' }}>
@@ -132,7 +152,11 @@ function DetailsAccordion({
           isOpen={isOpen}
           onOpenChange={onOpenChange}
           label={label}
-          labelStyle={{ color: colors.label, fontSize: 17, fontWeight: '600' }}>
+          labelStyle={{
+            color: colors.label,
+            fontSize: type.headline.fontSize,
+            fontFamily: fontFamily.semibold,
+          }}>
           {children}
         </Collapsible>
       </Host>
@@ -140,15 +164,23 @@ function DetailsAccordion({
   );
 }
 
-function Field({ label, value }: { label: string; value: string }) {
+function Field({
+  label,
+  value,
+  colors,
+}: {
+  label: string;
+  value: string;
+  colors: ThemeColors;
+}) {
   return (
     <View style={{ gap: 2 }}>
-      <RNText selectable style={{ color: colors.secondaryLabel, fontSize: 13 }}>
+      <RNText selectable style={{ ...type.caption, color: colors.secondaryLabel }}>
         {label}
       </RNText>
       <RNText
         selectable
-        style={{ color: colors.label, fontVariant: ['tabular-nums'] }}>
+        style={{ ...type.subhead, color: colors.label, fontVariant: ['tabular-nums'] }}>
         {value}
       </RNText>
     </View>

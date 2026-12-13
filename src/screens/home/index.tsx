@@ -1,6 +1,6 @@
 import { Stack } from 'expo-router';
 import { useState } from 'react';
-import { FlatList, Text, useColorScheme, View } from 'react-native';
+import { FlatList, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { CategoryFilter } from '@/components/category-filter';
@@ -9,13 +9,13 @@ import { NameSearch } from '@/components/name-search';
 import { PartCard } from '@/components/part-card';
 import type { PartCategory } from '@/data/categories';
 import { catalog } from '@/data/catalog';
-import { colors } from '@/theme/colors';
+import { type, useColors } from '@/theme';
 import type { Part } from '@/types/part';
 
 export function HomeScreen() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<PartCategory | null>(null);
-  useColorScheme();
+  const colors = useColors();
 
   const parts = catalog.filter((part) => matchesFilters(part, query, category));
 
@@ -27,11 +27,9 @@ export function HomeScreen() {
       <View style={{ paddingHorizontal: 16, paddingTop: 10, gap: 10 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           <MenuButton />
-          <Text
-            selectable
-            testID="home-title"
-            style={{ color: colors.label, fontSize: 28, fontWeight: '700', flex: 1 }}>
-            AutoFixer
+          <Text selectable testID="home-title" style={{ flex: 1, ...type.largeTitle }}>
+            <Text style={{ color: colors.accent }}>Auto</Text>
+            <Text style={{ color: colors.navy }}>Fixer</Text>
           </Text>
         </View>
         <NameSearch value={query} onChangeText={setQuery} />
@@ -53,7 +51,12 @@ export function HomeScreen() {
           <Text
             selectable
             testID="part-list-empty"
-            style={{ color: colors.secondaryLabel, textAlign: 'center', padding: 24 }}>
+            style={{
+              ...type.body,
+              color: colors.secondaryLabel,
+              textAlign: 'center',
+              padding: 24,
+            }}>
             No parts match these filters.
           </Text>
         }

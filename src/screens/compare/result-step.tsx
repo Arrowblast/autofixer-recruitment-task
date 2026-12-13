@@ -1,12 +1,12 @@
 import { Host, Picker } from '@expo/ui';
 import { matchFont } from '@shopify/react-native-skia';
 import { useEffect, useMemo, useState } from 'react';
-import { ScrollView, Text, useColorScheme, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 import { Bar, CartesianChart } from 'victory-native';
 
 import { COMPARE_ALL, specificationLabelsByCategory, type PartCategory } from '@/data/categories';
-import { colors } from '@/theme/colors';
+import { type, useColors } from '@/theme';
 import type { Part } from '@/types/part';
 import { isNumericSpecValue, parseSpecNumber, specValue } from '@/utils/spec-value';
 
@@ -26,11 +26,11 @@ export function ResultStep({
   specKey: string;
   onSpecChange: (value: string) => void;
 }) {
-  const colorScheme = useColorScheme();
+  const colors = useColors();
   const labels = specificationLabelsByCategory[category];
-  const axisColor = colorScheme === 'dark' ? '#FFFFFF' : '#000000';
-  const gridColor = colorScheme === 'dark' ? '#3A3A3C' : '#C6C6C8';
-  const barColor = colorScheme === 'dark' ? '#0A84FF' : '#007AFF';
+  const axisColor = colors.label;
+  const gridColor = colors.separator;
+  const barColor = colors.accent;
 
   return (
     <View testID="compare-result" style={{ flex: 1, gap: 16 }}>
@@ -128,7 +128,7 @@ function TableCell({
   first?: boolean;
   flex?: boolean;
 }) {
-  useColorScheme();
+  const colors = useColors();
   return (
     <View
       style={{
@@ -142,8 +142,8 @@ function TableCell({
       <Text
         selectable
         style={{
+          ...(header ? type.headline : type.body),
           color: colors.label,
-          fontWeight: header ? '600' : '400',
         }}>
         {text}
       </Text>
@@ -165,23 +165,23 @@ function CompareChart({
   barColor: string;
 }) {
   const reducedMotion = useReducedMotion();
-  const fontFamily = process.env.EXPO_OS === 'ios' ? 'Helvetica' : 'sans-serif';
+  const chartFontFamily = process.env.EXPO_OS === 'ios' ? 'Helvetica' : 'sans-serif';
   const font = useMemo(
     () =>
       matchFont({
-        fontFamily,
+        fontFamily: chartFontFamily,
         fontSize: BAR_LABEL_FONT_SIZE,
       }),
-    [fontFamily],
+    [chartFontFamily],
   );
   const barLabelFont = useMemo(
     () =>
       matchFont({
-        fontFamily,
+        fontFamily: chartFontFamily,
         fontSize: BAR_LABEL_FONT_SIZE,
         fontWeight: 'bold',
       }),
-    [fontFamily],
+    [chartFontFamily],
   );
   const [chartWidth, setChartWidth] = useState(0);
   const selectionSignature = parts

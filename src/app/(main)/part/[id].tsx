@@ -1,15 +1,15 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { Text, useColorScheme, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { getPart } from '@/data/catalog';
 import { PartDetails } from '@/screens/part-details';
-import { colors } from '@/theme/colors';
+import { type, useColors } from '@/theme';
 
 export default function PartDetailsRoute() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const partId = Array.isArray(id) ? id[0] : id;
   const part = partId ? getPart(partId) : undefined;
-  useColorScheme();
+  const colors = useColors();
 
   return (
     <>
@@ -23,7 +23,7 @@ export default function PartDetailsRoute() {
             backgroundColor: colors.systemBackground,
             padding: 16,
           }}>
-          <Text selectable style={{ color: colors.label }}>
+          <Text selectable style={{ ...type.body, color: colors.label }}>
             This part is not in the catalog.
           </Text>
         </View>

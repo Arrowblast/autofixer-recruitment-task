@@ -1,16 +1,16 @@
 import { useNavigation } from 'expo-router';
-import { Pressable, useColorScheme, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
-import { colors } from '@/theme/colors';
+import { radius, useColors } from '@/theme';
 
 export function MenuButton() {
   const navigation = useNavigation();
-  useColorScheme();
+  const colors = useColors();
 
   const barStyle = {
     height: 2,
-    backgroundColor: colors.label,
-    borderRadius: 1,
+    backgroundColor: colors.navy,
+    borderRadius: radius.sm,
   };
 
   return (

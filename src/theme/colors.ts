@@ -1,40 +1,37 @@
-import { Color } from 'expo-router';
-import { Platform } from 'react-native';
+import { useColorScheme } from 'react-native';
 
-export const colors = {
-  label: Platform.select({
-    ios: Color.ios.label,
-    android: Color.android.dynamic.onSurface,
-    default: '#000000',
-  })!,
-  secondaryLabel: Platform.select({
-    ios: Color.ios.secondaryLabel,
-    android: Color.android.dynamic.onSurfaceVariant,
-    default: '#3c3c43',
-  })!,
-  separator: Platform.select({
-    ios: Color.ios.separator,
-    android: Color.android.dynamic.outlineVariant,
-    default: '#c6c6c8',
-  })!,
-  systemBackground: Platform.select({
-    ios: Color.ios.systemBackground,
-    android: Color.android.dynamic.surface,
-    default: '#ffffff',
-  })!,
-  secondarySystemBackground: Platform.select({
-    ios: Color.ios.secondarySystemBackground,
-    android: Color.android.dynamic.surfaceVariant,
-    default: '#f2f2f7',
-  })!,
-  accent: Platform.select({
-    ios: Color.ios.systemBlue,
-    android: Color.android.dynamic.primary,
-    default: '#007aff',
-  })!,
-  onAccent: Platform.select({
-    ios: '#ffffff',
-    android: Color.android.dynamic.onPrimary,
-    default: '#ffffff',
-  })!,
+const palettes = {
+  light: {
+    label: '#1B2431',
+    secondaryLabel: '#5D5E75',
+    separator: '#E5E7EB',
+    systemBackground: '#FFFFFF',
+    secondarySystemBackground: '#F0F4F8',
+    accent: '#EA580C',
+    onAccent: '#FFFFFF',
+    navy: '#1B2431',
+    cream: '#FFF7EF',
+  },
+  dark: {
+    label: '#F8FAFC',
+    secondaryLabel: '#AEAFBA',
+    separator: '#3A4554',
+    systemBackground: '#1B2431',
+    secondarySystemBackground: '#243044',
+    accent: '#EA580C',
+    onAccent: '#FFFFFF',
+    navy: '#F8FAFC',
+    cream: '#3A2A1C',
+  },
+} as const;
+
+export type ThemeColors = {
+  [K in keyof (typeof palettes)['light']]: string;
 };
+
+export const colors: ThemeColors = palettes.light;
+
+export function useColors() {
+  const scheme = useColorScheme();
+  return palettes[scheme === 'dark' ? 'dark' : 'light'];
+}

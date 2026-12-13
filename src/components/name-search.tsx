@@ -1,6 +1,6 @@
-import { TextInput, useColorScheme } from 'react-native';
+import { TextInput } from 'react-native';
 
-import { colors } from '@/theme/colors';
+import { fontFamily, radius, type, useColors } from '@/theme';
 
 export function NameSearch({
   value,
@@ -9,7 +9,7 @@ export function NameSearch({
   value: string;
   onChangeText: (text: string) => void;
 }) {
-  useColorScheme();
+  const colors = useColors();
 
   return (
     <TextInput
@@ -23,10 +23,13 @@ export function NameSearch({
       returnKeyType="search"
       accessibilityLabel="Search by name"
       style={{
-        backgroundColor: colors.secondarySystemBackground,
+        ...type.body,
+        fontFamily: fontFamily.regular,
+        backgroundColor: colors.systemBackground,
         color: colors.label,
-        borderRadius: 12,
-        borderCurve: 'continuous',
+        borderRadius: radius.md,
+        borderWidth: 1,
+        borderColor: colors.separator,
         paddingHorizontal: 12,
         paddingVertical: 10,
       }}

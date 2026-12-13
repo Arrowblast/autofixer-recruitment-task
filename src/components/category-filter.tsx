@@ -1,7 +1,7 @@
-import { Pressable, ScrollView, Text, useColorScheme, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 
 import { specificationLabelsByCategory, type PartCategory } from '@/data/categories';
-import { colors } from '@/theme/colors';
+import { radius, type, useColors } from '@/theme';
 
 const categories = Object.keys(specificationLabelsByCategory) as PartCategory[];
 
@@ -12,8 +12,6 @@ export function CategoryFilter({
   selected: PartCategory | null;
   onSelect: (category: PartCategory | null) => void;
 }) {
-  useColorScheme();
-
   return (
     <View>
       <ScrollView
@@ -53,6 +51,7 @@ function CategoryChip({
   selected: boolean;
   onPress: () => void;
 }) {
+  const colors = useColors();
   return (
     <Pressable
       testID={testID}
@@ -62,11 +61,16 @@ function CategoryChip({
       style={{
         paddingHorizontal: 12,
         paddingVertical: 8,
-        borderRadius: 999,
-        borderCurve: 'continuous',
+        borderRadius: radius.md,
         backgroundColor: selected ? colors.accent : colors.secondarySystemBackground,
       }}>
-      <Text style={{ color: selected ? colors.onAccent : colors.label }}>{label}</Text>
+      <Text
+        style={{
+          ...type.subhead,
+          color: selected ? colors.onAccent : colors.label,
+        }}>
+        {label}
+      </Text>
     </Pressable>
   );
 }

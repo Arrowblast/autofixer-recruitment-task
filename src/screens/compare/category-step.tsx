@@ -1,8 +1,7 @@
 import { Host, List, ListItem } from '@expo/ui';
-import { useColorScheme } from 'react-native';
 
 import { partCategories, type PartCategory } from '@/data/categories';
-import { colors } from '@/theme/colors';
+import { useColors } from '@/theme';
 
 export function CategoryStep({
   selected,
@@ -11,7 +10,7 @@ export function CategoryStep({
   selected: PartCategory | null;
   onSelect: (category: PartCategory) => void;
 }) {
-  useColorScheme();
+  const colors = useColors();
 
   return (
     <Host style={{ flex: 1 }} testID="compare-category-list">
