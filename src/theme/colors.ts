@@ -27,4 +27,14 @@ export const colors = {
     android: Color.android.dynamic.surfaceVariant,
     default: '#f2f2f7',
   })!,
+  accent: Platform.select({
+    ios: Color.ios.systemBlue,
+    android: Color.android.dynamic.primary,
+    default: '#007aff',
+  })!,
+  onAccent: Platform.select({
+    ios: '#ffffff',
+    android: Color.android.dynamic.onPrimary,
+    default: '#ffffff',
+  })!,
 };
