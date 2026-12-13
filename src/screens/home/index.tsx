@@ -4,6 +4,7 @@ import { FlatList, Text, useColorScheme, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { CategoryFilter } from '@/components/category-filter';
+import { MenuButton } from '@/components/menu-button';
 import { NameSearch } from '@/components/name-search';
 import { PartCard } from '@/components/part-card';
 import type { PartCategory } from '@/data/categories';
@@ -24,12 +25,15 @@ export function HomeScreen() {
       style={{ flex: 1, backgroundColor: colors.systemBackground }}>
       <Stack.Screen options={{ headerShown: false }} />
       <View style={{ paddingHorizontal: 16, paddingTop: 10, gap: 10 }}>
-        <Text
-          selectable
-          testID="home-title"
-          style={{ color: colors.label, fontSize: 28, fontWeight: '700' }}>
-          AutoFixer
-        </Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <MenuButton />
+          <Text
+            selectable
+            testID="home-title"
+            style={{ color: colors.label, fontSize: 28, fontWeight: '700', flex: 1 }}>
+            AutoFixer
+          </Text>
+        </View>
         <NameSearch value={query} onChangeText={setQuery} />
         <CategoryFilter selected={category} onSelect={setCategory} />
       </View>
