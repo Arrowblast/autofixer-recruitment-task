@@ -13,3 +13,7 @@ export const specificationLabelsByCategory = {
 } as const;
 
 export type PartCategory = keyof typeof specificationLabelsByCategory;
+
+export const partCategories = Object.keys(specificationLabelsByCategory) as PartCategory[];
+
+export const COMPARE_ALL = 'compare-all';

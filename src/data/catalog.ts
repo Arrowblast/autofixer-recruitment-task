@@ -33,3 +33,7 @@ export const catalog = (parts as Part[]).map((part) => {
 export function getPart(id: string) {
   return catalog.find((part) => part.id === id);
 }
+
+export function getPartsByCategory(category: PartCategory) {
+  return catalog.filter((part) => part.category === category);
+}
