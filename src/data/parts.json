@@ -6,6 +6,7 @@
     "year": 2024,
     "category": "Brakes",
     "image": "bosch-0986-ab-1234.jpg",
+    "description": "This Bosch front pad set is a low-metallic compound designed for everyday road use on the front axle. The four-pad kit includes anti-squeal shims to keep pedal feel quiet under light and moderate braking. An integrated wear sensor tells you when the friction material is approaching its service limit. Thickness is 17.3 mm when new, giving a solid service interval before replacement is due.",
     "specifications": [
       { "label": "Position", "value": "Front axle" },
       { "label": "Type", "value": "Pad set of 4" },
@@ -22,6 +23,7 @@
     "year": 2023,
     "category": "Brakes",
     "image": "brembo-09-a758-11.jpg",
+    "description": "Brembo's ventilated front disc sheds heat through internal vanes so fade stays in check on longer descents. The casting is grey iron with a 25 mm thickness and a 22.4 mm minimum wear limit. Five bolt holes match common passenger-car hubs, so fitment is straightforward with the right torque sequence. Pair it with a matching pad set to restore even bite after a disc swap.",
     "specifications": [
       { "label": "Position", "value": "Front axle" },
       { "label": "Type", "value": "Vented disc" },
@@ -38,6 +40,7 @@
     "year": 2024,
     "category": "Filters",
     "image": "mann-w-712-83.jpg",
+    "description": "This Mann-Filter spin-on canister traps soot and metal particles before they circulate back through the engine. Synthetic fibre media holds dirt without collapsing at normal oil pressure. The compact 79 mm height and 76 mm diameter fit tight engine bays where access is limited. Change it with the oil so the new fill stays clean from the first start.",
     "specifications": [
       { "label": "Type", "value": "Spin-on" },
       { "label": "Height", "value": "79 mm" },
@@ -53,6 +56,7 @@
     "year": 2023,
     "category": "Filters",
     "image": "mahle-lx-2036.jpg",
+    "description": "Mahle's panel air filter keeps dust and pollen out of the intake tract so the mass-air sensor stays clean. Cellulose media is pleated for high surface area in a 214 by 290 mm envelope that drops into the factory airbox. At 58 mm thick it seals against the housing without crushing. Replace it on schedule to protect airflow and fuel trim.",
     "specifications": [
       { "label": "Type", "value": "Panel" },
       { "label": "Height", "value": "58 mm" },
@@ -68,6 +72,7 @@
     "year": 2024,
     "category": "Filters",
     "image": "mann-cuk-26009.jpg",
+    "description": "This cabin filter uses activated carbon to cut odours as well as dust before air reaches the vents. The slim 30 mm panel slides into the HVAC housing behind the glovebox on many cars. A 202 by 255 mm footprint matches the original element so the seals sit flush. Swap it at least once a year, or sooner if the car sees a lot of city traffic.",
     "specifications": [
       { "label": "Type", "value": "Activated carbon" },
       { "label": "Height", "value": "30 mm" },
@@ -83,6 +88,7 @@
     "year": 2022,
     "category": "Ignition",
     "image": "ngk-ilzkr7b-11s.jpg",
+    "description": "NGK's resistor spark plug is built for modern coil-on-plug engines that need a stable 0.8 mm electrode gap. The M12 x 1.25 thread and 26.5 mm reach match compact cylinder heads. A 14 mm hex keeps the socket size small in crowded engine bays. Fit it dry, torque to spec, and it will fire cleanly across a wide load range.",
     "specifications": [
       { "label": "Type", "value": "Resistor spark plug" },
       { "label": "Thread", "value": "M12 x 1.25" },
@@ -98,6 +104,7 @@
     "year": 2023,
     "category": "Electrical",
     "image": "valeo-440348.jpg",
+    "description": "This Valeo 14 V alternator is rated at 150 A so it can feed lighting, HVAC, and charging at idle. An integrated regulator holds voltage without a separate module on the inner wing. The 6-groove pulley takes a multi-rib belt and turns clockwise as viewed from the pulley face. Bench-test output after fitting and confirm the belt tensioner still has travel.",
     "specifications": [
       { "label": "Voltage", "value": "14 V" },
       { "label": "Rating", "value": "150 A" },
@@ -113,6 +120,7 @@
     "year": 2021,
     "category": "Electrical",
     "image": "bosch-0001108211.jpg",
+    "description": "Bosch's 12 V pre-engaged starter delivers 1.4 kW to spin petrol engines without grinding the ring gear. The 10-tooth pinion engages clockwise through a flange mount on the gearbox housing. Pre-engagement reduces wear on both the starter and the flywheel. Check battery voltage before blaming the motor if cranking is slow.",
     "specifications": [
       { "label": "Voltage", "value": "12 V" },
       { "label": "Rating", "value": "1.4 kW" },
@@ -128,6 +136,7 @@
     "year": 2024,
     "category": "Cooling",
     "image": "gates-wp0123.jpg",
+    "description": "The Gates water pump uses an aluminium housing and a composite impeller driven by the timing belt. A 32 mm outlet feeds the block, and a gasket is included so you do not reuse the old seal. Change the pump with the belt; a leaking weep hole is cheaper to catch then than after a belt job. Bleed the system fully so the impeller is not spinning in air.",
     "specifications": [
       { "label": "Material", "value": "Aluminium housing" },
       { "label": "Type", "value": "Timing belt drive" },
@@ -143,6 +152,7 @@
     "year": 2023,
     "category": "Drivetrain",
     "image": "continental-ct1139k1.jpg",
+    "description": "Continental packs the 141-tooth belt with a matching tensioner and idler so the whole drive is renewed together. The 25 mm belt width is the original spec; a water pump is not included and should be ordered if yours weeps. Service is listed at 120 000 km, but follow the vehicle maker if that interval is shorter. Lock the cam and crank before the old belt comes off.",
     "specifications": [
       { "label": "Type", "value": "Timing belt kit" },
       { "label": "Primary size", "value": "141 teeth" },
@@ -158,6 +168,7 @@
     "year": 2024,
     "category": "Suspension",
     "image": "sachs-315-870.jpg",
+    "description": "This Sachs front damper is a gas-pressure twin-tube unit for everyday ride control. Pin-and-eye mounts match common strut or damper layouts, and a dust cover is supplied to shield the chrome rod. Gas charge reduces fade on repeated bumps compared with a plain hydraulic tube. Fit in axle pairs so left and right damping stay even.",
     "specifications": [
       { "label": "Position", "value": "Front axle" },
       { "label": "Type", "value": "Gas pressure" },
@@ -173,6 +184,7 @@
     "year": 2022,
     "category": "Wheel bearings",
     "image": "skf-vkba-3643.jpg",
+    "description": "SKF's generation-2 front hub bearing is a sealed unit with a 40 mm inner and 75 mm outer diameter. A magnetic ABS encoder ring is built in, so the wheel-speed sensor reads without a separate tone ring. Press it square; a cocked bearing will growl within a few thousand kilometres. Torque the axle nut to the vehicle spec and never reuse a staked nut.",
     "specifications": [
       { "label": "Position", "value": "Front hub" },
       { "label": "Generation", "value": "2" },
@@ -188,6 +200,7 @@
     "year": 2023,
     "category": "Drivetrain",
     "image": "sachs-3000-951-751.jpg",
+    "description": "The Sachs organic clutch kit covers a 228 mm disc, pressure plate, and release bearing in one box. Twenty splines take the input shaft, and the cover is self-adjusting as the lining wears. Organic friction is quiet and progressive for street driving. Align the disc before the gearbox goes back in, and bleed the hydraulic circuit if the pedal stays long.",
     "specifications": [
       { "label": "Type", "value": "Organic clutch kit" },
       { "label": "Primary size", "value": "228 mm disc" },
@@ -203,6 +216,7 @@
     "year": 2024,
     "category": "Exhaust",
     "image": "bosch-0258986602.jpg",
+    "description": "This Bosch wideband lambda sensor uses five wires and a heated element for fast closed-loop control. The M18 x 1.5 thread and OEM connector drop into the original bung and harness. Wideband output lets the ECU trim mixture across a broader range than a narrowband probe. Anti-seize on the threads is fine, but keep it off the tip.",
     "specifications": [
       { "label": "Type", "value": "Wideband" },
       { "label": "Wires", "value": "5" },
@@ -218,6 +232,7 @@
     "year": 2022,
     "category": "Cooling",
     "image": "nissens-65270.jpg",
+    "description": "Nissens builds this crossflow radiator with an aluminium core and plastic tanks, plus an integrated gearbox cooler. The core is 410 mm high and 640 mm wide, so it fills the original slam-panel opening. Crossflow layout keeps top-hose routing simple on transverse engines. Flush the system and fit new clips; a reused cracked clip will dump coolant on the next heat cycle.",
     "specifications": [
       { "label": "Material", "value": "Aluminium core, plastic tanks" },
       { "label": "Type", "value": "Crossflow" },
@@ -233,6 +248,7 @@
     "year": 2025,
     "category": "Electrical",
     "image": "varta-580-406-074.jpg",
+    "description": "Varta's 12 V AGM battery is rated at 80 Ah and 800 A, which suits start-stop cars that cycle the battery hard. Absorbed glass mat construction is sealed and can sit in a standard case with SAE terminals. AGM accepts a higher charge voltage than a flooded unit, so register it with the car after fitting. Keep the hold-down clamped; a loose AGM will fail the case before the plates.",
     "specifications": [
       { "label": "Voltage", "value": "12 V" },
       { "label": "Rating", "value": "80 Ah, 800 A" },
@@ -248,6 +264,7 @@
     "year": 2024,
     "category": "Wipers",
     "image": "bosch-3397007321.jpg",
+    "description": "This Bosch flat-beam set pairs a 600 mm driver blade with a 400 mm passenger blade. Multi-clip adapters cover several common arm types in one pack of two. Beam construction hugs curved glass better than a framed blade in crosswinds. Fit them in autumn so winter salt and ice are not scraping on tired rubber.",
     "specifications": [
       { "label": "Driver length", "value": "600 mm" },
       { "label": "Passenger length", "value": "400 mm" },
@@ -263,6 +280,7 @@
     "year": 2023,
     "category": "Fuel system",
     "image": "delphi-fg1080-12b1.jpg",
+    "description": "Delphi's in-tank pump runs at 4.0 bar and about 120 litres per hour on a 12 V supply. A strainer is included so debris in the tank does not chew the impeller. In-tank mounting keeps the motor cooled by fuel; never run it dry on a test bench. Relieve residual pressure before the old pump comes out.",
     "specifications": [
       { "label": "Pressure", "value": "4.0 bar" },
       { "label": "Flow", "value": "120 l/h" },
@@ -278,6 +296,7 @@
     "year": 2022,
     "category": "Suspension",
     "image": "lesjofors-4027601.jpg",
+    "description": "Lesjofors supplies this rear coil in a pair, marked blue, with 12.5 mm wire and a 320 mm free length. Matching springs keep the axle level after one side has sagged. Coat the seats and check the isolators while the spring is out. Compress only with proper spring clamps; a flying coil is not a learning moment.",
     "specifications": [
       { "label": "Position", "value": "Rear axle" },
       { "label": "Type", "value": "Coil spring" },
@@ -293,6 +312,7 @@
     "year": 2021,
     "category": "Ignition",
     "image": "ngk-y-8001as.jpg",
+    "description": "NGK's ceramic glow plug is an 11 V unit with post-heating so a diesel idles cleanly after a cold start. The M10 x 1.0 thread and 149 mm length reach deep pre-chambers. Ceramic tips heat faster than metal and are more brittle, so they come out straight with no extra leverage. Replace the set together if one has failed from age.",
     "specifications": [
       { "label": "Type", "value": "Ceramic glow plug" },
       { "label": "Thread", "value": "M10 x 1.0" },

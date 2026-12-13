@@ -12,5 +12,6 @@ export type Part = {
   year: number;
   category: PartCategory;
   image: string;
+  description: string;
   specifications: Specification[];
 };

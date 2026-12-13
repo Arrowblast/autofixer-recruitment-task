@@ -23,6 +23,10 @@ function assertPart(part: Part) {
   if (!getPartImage(part.image)) {
     throw new Error(`${part.id} is missing image "${part.image}"`);
   }
+
+  if (!part.description.trim()) {
+    throw new Error(`${part.id} is missing a description`);
+  }
 }
 
 export const catalog = (parts as Part[]).map((part) => {

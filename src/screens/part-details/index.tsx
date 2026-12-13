@@ -1,6 +1,6 @@
 import { Collapsible, Column, Host, Row, Spacer, Text } from '@expo/ui';
 import { Image } from 'expo-image';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   ScrollView,
   Text as RNText,
@@ -15,6 +15,7 @@ import { colors } from '@/theme/colors';
 import type { Part } from '@/types/part';
 
 export function PartDetails({ part }: { part: Part }) {
+  const [descriptionOpen, setDescriptionOpen] = useState(false);
   const [specificationsOpen, setSpecificationsOpen] = useState(true);
   const { width: windowWidth } = useWindowDimensions();
   const [cardSize, setCardSize] = useState((windowWidth - 44) / 2);
@@ -75,34 +76,67 @@ export function PartDetails({ part }: { part: Part }) {
           <Field label="Year of production" value={String(part.year)} />
         </View>
       </View>
-      <View
-        style={{
-          backgroundColor: colors.secondarySystemBackground,
-          borderRadius: 12,
-          borderCurve: 'continuous',
-          padding: 16,
-        }}>
-        <Host matchContents={{ vertical: true }} style={{ width: '100%' }}>
-          <Collapsible
-            isOpen={specificationsOpen}
-            onOpenChange={setSpecificationsOpen}
-            label="Specifications"
-            labelStyle={{ color: colors.label, fontSize: 17, fontWeight: '600' }}>
-            <Column spacing={8} style={{ paddingTop: 12 }}>
-              {part.specifications.map((specification) => (
-                <Row key={specification.label} alignment="center">
-                  <Text textStyle={{ color: colors.secondaryLabel }}>{specification.label}</Text>
-                  <Spacer flexible />
-                  <Text textStyle={{ color: colors.label, textAlign: 'right' }}>
-                    {specification.value}
-                  </Text>
-                </Row>
-              ))}
-            </Column>
-          </Collapsible>
-        </Host>
-      </View>
+      <DetailsAccordion
+        testID="part-details-description"
+        label="Description"
+        isOpen={descriptionOpen}
+        onOpenChange={setDescriptionOpen}>
+        <Column spacing={8} style={{ paddingTop: 12 }}>
+          <Text textStyle={{ color: colors.label }}>{part.description}</Text>
+        </Column>
+      </DetailsAccordion>
+      <DetailsAccordion
+        label="Specifications"
+        isOpen={specificationsOpen}
+        onOpenChange={setSpecificationsOpen}>
+        <Column spacing={8} style={{ paddingTop: 12 }}>
+          {part.specifications.map((specification) => (
+            <Row key={specification.label} alignment="center">
+              <Text textStyle={{ color: colors.secondaryLabel }}>{specification.label}</Text>
+              <Spacer flexible />
+              <Text textStyle={{ color: colors.label, textAlign: 'right' }}>
+                {specification.value}
+              </Text>
+            </Row>
+          ))}
+        </Column>
+      </DetailsAccordion>
     </ScrollView>
+  );
+}
+
+function DetailsAccordion({
+  testID,
+  label,
+  isOpen,
+  onOpenChange,
+  children,
+}: {
+  testID?: string;
+  label: string;
+  isOpen: boolean;
+  onOpenChange: (open: boolean) => void;
+  children: ReactNode;
+}) {
+  return (
+    <View
+      testID={testID}
+      style={{
+        backgroundColor: colors.secondarySystemBackground,
+        borderRadius: 12,
+        borderCurve: 'continuous',
+        padding: 16,
+      }}>
+      <Host matchContents={{ vertical: true }} style={{ width: '100%' }}>
+        <Collapsible
+          isOpen={isOpen}
+          onOpenChange={onOpenChange}
+          label={label}
+          labelStyle={{ color: colors.label, fontSize: 17, fontWeight: '600' }}>
+          {children}
+        </Collapsible>
+      </Host>
+    </View>
   );
 }
 
