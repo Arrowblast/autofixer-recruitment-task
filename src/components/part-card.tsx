@@ -39,6 +39,7 @@ function PartCardBody({ part }: { part: Part }) {
         {part.name}
       </Text>
       <View style={{ gap: 4 }}>
+        <SpecRow label="Category" value={part.category} />
         <SpecRow label="Producer" value={part.producer} />
         <SpecRow label="Year of production" value={String(part.year)} />
       </View>

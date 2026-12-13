@@ -1,13 +1,29 @@
 import { Collapsible, Column, Host, Row, Spacer, Text } from '@expo/ui';
+import { Image } from 'expo-image';
 import { useState } from 'react';
-import { ScrollView, Text as RNText, useColorScheme, View } from 'react-native';
+import {
+  ScrollView,
+  Text as RNText,
+  useColorScheme,
+  useWindowDimensions,
+  View,
+  type LayoutChangeEvent,
+} from 'react-native';
 
+import { getPartImage } from '@/data/part-images';
 import { colors } from '@/theme/colors';
 import type { Part } from '@/types/part';
 
 export function PartDetails({ part }: { part: Part }) {
   const [specificationsOpen, setSpecificationsOpen] = useState(true);
+  const { width: windowWidth } = useWindowDimensions();
+  const [cardSize, setCardSize] = useState((windowWidth - 44) / 2);
   useColorScheme();
+
+  function handleHeaderLayout(event: LayoutChangeEvent) {
+    const next = (event.nativeEvent.layout.width - 12) / 2;
+    setCardSize((current) => (Math.abs(current - next) < 1 ? current : next));
+  }
 
   return (
     <ScrollView
@@ -15,28 +31,34 @@ export function PartDetails({ part }: { part: Part }) {
       contentInsetAdjustmentBehavior="automatic"
       style={{ flex: 1, backgroundColor: colors.systemBackground }}
       contentContainerStyle={{ padding: 16, gap: 16 }}>
-      <View style={{ flexDirection: 'row', gap: 12 }}>
+      <View
+        style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12 }}
+        onLayout={handleHeaderLayout}>
         <View
           testID="part-details-image"
           style={{
-            flex: 1,
-            minHeight: 140,
-            alignItems: 'center',
-            justifyContent: 'center',
+            width: cardSize,
+            height: cardSize,
+            overflow: 'hidden',
             backgroundColor: colors.secondarySystemBackground,
             borderRadius: 12,
             borderCurve: 'continuous',
-            padding: 16,
           }}>
-          <RNText selectable style={{ color: colors.secondaryLabel }}>
-            Image
-          </RNText>
+          <Image
+            source={getPartImage(part.image)}
+            contentFit="contain"
+            accessibilityLabel={part.name}
+            style={{ width: '100%', height: '100%' }}
+          />
         </View>
         <View
+          testID="part-details-summary"
           style={{
-            flex: 1,
+            width: cardSize,
+            height: cardSize,
             justifyContent: 'center',
             gap: 8,
+            overflow: 'hidden',
             backgroundColor: colors.secondarySystemBackground,
             borderRadius: 12,
             borderCurve: 'continuous',
@@ -48,6 +70,7 @@ export function PartDetails({ part }: { part: Part }) {
             style={{ color: colors.label, fontSize: 17, fontWeight: '600' }}>
             {part.name}
           </RNText>
+          <Field label="Category" value={part.category} />
           <Field label="Producer" value={part.producer} />
           <Field label="Year of production" value={String(part.year)} />
         </View>

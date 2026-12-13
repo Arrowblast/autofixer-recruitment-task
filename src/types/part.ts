@@ -1,3 +1,5 @@
+import type { PartCategory } from '@/data/categories';
+
 export type Specification = {
   label: string;
   value: string;
@@ -8,5 +10,7 @@ export type Part = {
   name: string;
   producer: string;
   year: number;
+  category: PartCategory;
+  image: string;
   specifications: Specification[];
 };
