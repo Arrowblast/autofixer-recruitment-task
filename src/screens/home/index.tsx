@@ -1,11 +1,8 @@
 import { FlatList, useColorScheme } from 'react-native';
 
 import { PartCard } from '@/components/part-card';
-import parts from '@/data/parts.json';
+import { catalog } from '@/data/catalog';
 import { colors } from '@/theme/colors';
-import type { Part } from '@/types/part';
-
-const catalog = parts as Part[];
 
 export function HomeScreen() {
   useColorScheme();

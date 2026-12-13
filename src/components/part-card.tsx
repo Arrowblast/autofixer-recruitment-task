@@ -1,4 +1,5 @@
-import { Text, useColorScheme, View } from 'react-native';
+import { Link } from 'expo-router';
+import { Pressable, Text, useColorScheme, View } from 'react-native';
 
 import { colors } from '@/theme/colors';
 import type { Part } from '@/types/part';
@@ -7,8 +8,25 @@ export function PartCard({ part }: { part: Part }) {
   useColorScheme();
 
   return (
+    <Link
+      href={{
+        pathname: '/part/[id]',
+        params: { id: part.id },
+      }}
+      asChild>
+      <Pressable
+        testID={`part-${part.id}`}
+        accessibilityRole="button"
+        accessibilityLabel={part.name}>
+        <PartCardBody part={part} />
+      </Pressable>
+    </Link>
+  );
+}
+
+function PartCardBody({ part }: { part: Part }) {
+  return (
     <View
-      testID={`part-${part.id}`}
       style={{
         backgroundColor: colors.secondarySystemBackground,
         borderRadius: 12,
