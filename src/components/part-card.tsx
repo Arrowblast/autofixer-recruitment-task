@@ -1,6 +1,8 @@
+import { Image } from 'expo-image';
 import { Link } from 'expo-router';
 import { Pressable, Text, useColorScheme, View } from 'react-native';
 
+import { getPartImage } from '@/data/part-images';
 import { colors } from '@/theme/colors';
 import type { Part } from '@/types/part';
 
@@ -17,62 +19,35 @@ export function PartCard({ part }: { part: Part }) {
       <Pressable
         testID={`part-${part.id}`}
         accessibilityRole="button"
-        accessibilityLabel={part.name}>
-        <PartCardBody part={part} />
+        accessibilityLabel={`${part.name}, ${part.producer}`}
+        style={{ flex: 1 }}>
+        <View
+          style={{
+            flex: 1,
+            overflow: 'hidden',
+            backgroundColor: colors.secondarySystemBackground,
+            borderRadius: 12,
+            borderCurve: 'continuous',
+            boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)',
+          }}>
+          <Image
+            source={getPartImage(part.image)}
+            contentFit="contain"
+            style={{ width: '100%', aspectRatio: 1 }}
+          />
+          <View style={{ padding: 12, gap: 4 }}>
+            <Text
+              selectable
+              numberOfLines={2}
+              style={{ color: colors.label, fontSize: 17, fontWeight: '600' }}>
+              {part.name}
+            </Text>
+            <Text selectable numberOfLines={1} style={{ color: colors.secondaryLabel }}>
+              {part.producer}
+            </Text>
+          </View>
+        </View>
       </Pressable>
     </Link>
-  );
-}
-
-function PartCardBody({ part }: { part: Part }) {
-  return (
-    <View
-      style={{
-        backgroundColor: colors.secondarySystemBackground,
-        borderRadius: 12,
-        borderCurve: 'continuous',
-        padding: 16,
-        gap: 10,
-        boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)',
-      }}>
-      <Text selectable style={{ color: colors.label, fontSize: 17, fontWeight: '600' }}>
-        {part.name}
-      </Text>
-      <View style={{ gap: 4 }}>
-        <SpecRow label="Category" value={part.category} />
-        <SpecRow label="Producer" value={part.producer} />
-        <SpecRow label="Year of production" value={String(part.year)} />
-      </View>
-      <View style={{ height: 1, backgroundColor: colors.separator }} />
-      <View style={{ gap: 4 }}>
-        {part.specifications.map((specification) => (
-          <SpecRow
-            key={specification.label}
-            label={specification.label}
-            value={specification.value}
-          />
-        ))}
-      </View>
-    </View>
-  );
-}
-
-function SpecRow({ label, value }: { label: string; value: string }) {
-  return (
-    <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12 }}>
-      <Text selectable style={{ color: colors.secondaryLabel }}>
-        {label}
-      </Text>
-      <Text
-        selectable
-        style={{
-          color: colors.label,
-          flexShrink: 1,
-          textAlign: 'right',
-          fontVariant: ['tabular-nums'],
-        }}>
-        {value}
-      </Text>
-    </View>
   );
 }
