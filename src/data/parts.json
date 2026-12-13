@@ -1,0 +1,264 @@
+[
+  {
+    "id": "bosch-0986-ab-1234",
+    "name": "Front Brake Pad Set",
+    "producer": "Bosch",
+    "year": 2024,
+    "specifications": [
+      { "label": "Position", "value": "Front axle" },
+      { "label": "Material", "value": "Low-metallic" },
+      { "label": "Thickness", "value": "17.3 mm" },
+      { "label": "Wear sensor", "value": "Integrated" },
+      { "label": "Pieces", "value": "4" },
+      { "label": "Fitting", "value": "Anti-squeal shims included" }
+    ]
+  },
+  {
+    "id": "brembo-09-a758-11",
+    "name": "Ventilated Brake Disc",
+    "producer": "Brembo",
+    "year": 2023,
+    "specifications": [
+      { "label": "Position", "value": "Front axle" },
+      { "label": "Type", "value": "Vented" },
+      { "label": "Diameter", "value": "312 mm" },
+      { "label": "Thickness", "value": "25 mm" },
+      { "label": "Minimum thickness", "value": "22.4 mm" },
+      { "label": "Bolt holes", "value": "5" }
+    ]
+  },
+  {
+    "id": "mann-w-712-83",
+    "name": "Oil Filter",
+    "producer": "Mann-Filter",
+    "year": 2024,
+    "specifications": [
+      { "label": "Thread", "value": "M20 x 1.5" },
+      { "label": "Height", "value": "79 mm" },
+      { "label": "Outer diameter", "value": "76 mm" },
+      { "label": "Bypass valve", "value": "Yes" },
+      { "label": "Filter media", "value": "Synthetic fibre" }
+    ]
+  },
+  {
+    "id": "mahle-lx-2036",
+    "name": "Air Filter",
+    "producer": "Mahle",
+    "year": 2023,
+    "specifications": [
+      { "label": "Length", "value": "290 mm" },
+      { "label": "Width", "value": "214 mm" },
+      { "label": "Height", "value": "58 mm" },
+      { "label": "Shape", "value": "Panel" },
+      { "label": "Filter media", "value": "Cellulose" }
+    ]
+  },
+  {
+    "id": "mann-cuk-26009",
+    "name": "Cabin Filter",
+    "producer": "Mann-Filter",
+    "year": 2024,
+    "specifications": [
+      { "label": "Type", "value": "Activated carbon" },
+      { "label": "Length", "value": "255 mm" },
+      { "label": "Width", "value": "202 mm" },
+      { "label": "Height", "value": "30 mm" },
+      { "label": "Filtration", "value": "Pollen and odour" }
+    ]
+  },
+  {
+    "id": "ngk-ilzkr7b-11s",
+    "name": "Spark Plug",
+    "producer": "NGK",
+    "year": 2022,
+    "specifications": [
+      { "label": "Thread", "value": "M12 x 1.25" },
+      { "label": "Reach", "value": "26.5 mm" },
+      { "label": "Electrode gap", "value": "0.8 mm" },
+      { "label": "Hex size", "value": "14 mm" },
+      { "label": "Resistor", "value": "Yes" }
+    ]
+  },
+  {
+    "id": "valeo-440348",
+    "name": "Alternator",
+    "producer": "Valeo",
+    "year": 2023,
+    "specifications": [
+      { "label": "Voltage", "value": "14 V" },
+      { "label": "Output", "value": "150 A" },
+      { "label": "Pulley", "value": "6-groove" },
+      { "label": "Regulator", "value": "Integrated" },
+      { "label": "Rotation", "value": "Clockwise" }
+    ]
+  },
+  {
+    "id": "bosch-0001108211",
+    "name": "Starter Motor",
+    "producer": "Bosch",
+    "year": 2021,
+    "specifications": [
+      { "label": "Voltage", "value": "12 V" },
+      { "label": "Power", "value": "1.4 kW" },
+      { "label": "Pinion teeth", "value": "10" },
+      { "label": "Rotation", "value": "Clockwise" },
+      { "label": "Mount", "value": "Flange" }
+    ]
+  },
+  {
+    "id": "gates-wp0123",
+    "name": "Water Pump",
+    "producer": "Gates",
+    "year": 2024,
+    "specifications": [
+      { "label": "Drive", "value": "Timing belt" },
+      { "label": "Impeller", "value": "Composite" },
+      { "label": "Housing", "value": "Aluminium" },
+      { "label": "Gasket", "value": "Included" },
+      { "label": "Outlet", "value": "32 mm" }
+    ]
+  },
+  {
+    "id": "continental-ct1139k1",
+    "name": "Timing Belt Kit",
+    "producer": "Continental",
+    "year": 2023,
+    "specifications": [
+      { "label": "Belt teeth", "value": "141" },
+      { "label": "Belt width", "value": "25 mm" },
+      { "label": "Contents", "value": "Belt, tensioner, idler" },
+      { "label": "Water pump", "value": "Not included" },
+      { "label": "Service interval", "value": "120 000 km" }
+    ]
+  },
+  {
+    "id": "sachs-315-870",
+    "name": "Shock Absorber",
+    "producer": "Sachs",
+    "year": 2024,
+    "specifications": [
+      { "label": "Position", "value": "Front axle" },
+      { "label": "Type", "value": "Gas pressure" },
+      { "label": "Design", "value": "Twin-tube" },
+      { "label": "Mounting", "value": "Pin and eye" },
+      { "label": "Dust cover", "value": "Included" }
+    ]
+  },
+  {
+    "id": "skf-vkba-3643",
+    "name": "Wheel Bearing Kit",
+    "producer": "SKF",
+    "year": 2022,
+    "specifications": [
+      { "label": "Position", "value": "Front hub" },
+      { "label": "Generation", "value": "2" },
+      { "label": "Inner diameter", "value": "40 mm" },
+      { "label": "Outer diameter", "value": "75 mm" },
+      { "label": "ABS ring", "value": "Magnetic encoder" }
+    ]
+  },
+  {
+    "id": "sachs-3000-951-751",
+    "name": "Clutch Kit",
+    "producer": "Sachs",
+    "year": 2023,
+    "specifications": [
+      { "label": "Disc diameter", "value": "228 mm" },
+      { "label": "Splines", "value": "20" },
+      { "label": "Friction material", "value": "Organic" },
+      { "label": "Release bearing", "value": "Included" },
+      { "label": "Self-adjusting", "value": "Yes" }
+    ]
+  },
+  {
+    "id": "bosch-0258986602",
+    "name": "Lambda Sensor",
+    "producer": "Bosch",
+    "year": 2024,
+    "specifications": [
+      { "label": "Type", "value": "Wideband" },
+      { "label": "Wires", "value": "5" },
+      { "label": "Thread", "value": "M18 x 1.5" },
+      { "label": "Heated", "value": "Yes" },
+      { "label": "Connector", "value": "OEM" }
+    ]
+  },
+  {
+    "id": "nissens-65270",
+    "name": "Radiator",
+    "producer": "Nissens",
+    "year": 2022,
+    "specifications": [
+      { "label": "Core", "value": "Aluminium" },
+      { "label": "Tanks", "value": "Plastic" },
+      { "label": "Height", "value": "410 mm" },
+      { "label": "Width", "value": "640 mm" },
+      { "label": "Gearbox cooler", "value": "Integrated" }
+    ]
+  },
+  {
+    "id": "varta-580-406-074",
+    "name": "AGM Battery",
+    "producer": "Varta",
+    "year": 2025,
+    "specifications": [
+      { "label": "Technology", "value": "AGM" },
+      { "label": "Voltage", "value": "12 V" },
+      { "label": "Capacity", "value": "80 Ah" },
+      { "label": "Cold cranking", "value": "800 A" },
+      { "label": "Terminals", "value": "SAE" }
+    ]
+  },
+  {
+    "id": "bosch-3397007321",
+    "name": "Wiper Blade Set",
+    "producer": "Bosch",
+    "year": 2024,
+    "specifications": [
+      { "label": "Driver length", "value": "600 mm" },
+      { "label": "Passenger length", "value": "400 mm" },
+      { "label": "Type", "value": "Flat beam" },
+      { "label": "Adapter", "value": "Multi-clip" },
+      { "label": "Pieces", "value": "2" }
+    ]
+  },
+  {
+    "id": "delphi-fg1080-12b1",
+    "name": "Fuel Pump",
+    "producer": "Delphi",
+    "year": 2023,
+    "specifications": [
+      { "label": "Pressure", "value": "4.0 bar" },
+      { "label": "Flow", "value": "120 l/h" },
+      { "label": "Voltage", "value": "12 V" },
+      { "label": "Location", "value": "In-tank" },
+      { "label": "Strainer", "value": "Included" }
+    ]
+  },
+  {
+    "id": "lesjofors-4027601",
+    "name": "Coil Spring",
+    "producer": "Lesjofors",
+    "year": 2022,
+    "specifications": [
+      { "label": "Position", "value": "Rear axle" },
+      { "label": "Wire diameter", "value": "12.5 mm" },
+      { "label": "Free length", "value": "320 mm" },
+      { "label": "Supply", "value": "Pair" },
+      { "label": "Colour mark", "value": "Blue" }
+    ]
+  },
+  {
+    "id": "ngk-y-8001as",
+    "name": "Glow Plug",
+    "producer": "NGK",
+    "year": 2021,
+    "specifications": [
+      { "label": "Voltage", "value": "11 V" },
+      { "label": "Thread", "value": "M10 x 1.0" },
+      { "label": "Type", "value": "Ceramic" },
+      { "label": "Post-heating", "value": "Yes" },
+      { "label": "Length", "value": "149 mm" }
+    ]
+  }
+]
